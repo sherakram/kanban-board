@@ -1,6 +1,6 @@
 # 🚀 Kanban Board
 
-A modern and responsive Kanban Board application built using HTML5, CSS3, and Vanilla JavaScript.
+A modern and responsive Kanban Board application built using HTML5, CSS3, and JavaScript.
 
 This project helps users organize and manage tasks efficiently with a clean drag-and-drop interface.
 
@@ -13,7 +13,7 @@ This project helps users organize and manage tasks efficiently with a clean drag
 - Responsive Design
 - Interactive UI
 - Lightweight and Fast
-- Pure Vanilla JavaScript
+- Pure JavaScript
 
 ---
 
