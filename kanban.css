@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+
+    /* Backgrounds */
+    --bg-color: #111114;
+    --column-bg-color: #26272D;
+    --card-bg: #2E2F36;
+
+    /* Column Status Colors */
+    --todo-color: #F59E0B;
+    --doing-color: #6366F1;
+    --done-color: #22C55E;
+
+    /* Typography Colors */
+    --primary-text: #E8E8EE;
+    --secondary-text: #9B9BA8;
+    --muted-placeholder: #6B6B78;
+    --acent-link: #7C7CEA;
+
+    /* UI Accent & Buttons */
+    --premium-buttons: #8B5CF6;
+
+    /* Border Colors */
+    --card-border: rgba(255,255,255,0.08);
+    --column-border: rgba(255,255,255,0.12);
+
+    /* Spacing */
+    --spacing-small: 10px;
+    --spacing-md: 20px;
+    --spacing-l: 30px;
+    --spacing-xl: 40px;
+    --spacing-xxl: 50px;
+
+    /* Font sizes */
+    --task-body-text: 13px;
+    --task-titles: 15px;
+    --Page-title: 24px;
+    --Column-headers: 18px;
+
+    /* Font weights */
+    --regular-weight: 400;
+    --medium-weight: 500;
+    --semi-bold-weight: 600;
+}
+
+html,body{
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    color: var(--primary-text);
+    font-family: 'Inter', sans-serif;
+}
+
+main{
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-l);
+}
+
+main section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    width: 100%;
+    height: 100%;
+}
+
+section .board-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+section .board-header .board-logo h1{
+    font-size: var(--Page-title);
+    font-weight: var(--semi-bold-weight);
+}
+
+.board-header .add-task-btn .add-task{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1.5px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: var(--secondary-text);
+    font-family: 'Inter', sans-serif;
+    font-size: var(--task-body-text);
+    font-weight: var(--medium-weight);
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.board-header .add-task-btn .add-task svg{
+    width: 13px;
+    height: 13px;
+    fill: var(--secondary-text);
+}
+
+.board-header .add-task-btn .add-task:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--primary-text);
+}
+
+.board-header .add-task-btn .add-task:hover svg {
+    fill: var(--primary-text);
+}
+
+section .board{
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: var(--spacing-md);
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+}
+
+section .board .task-column{
+    background-color: var(--column-bg-color);
+    padding: var(--spacing-small);
+    border-radius: 12px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    transition: all 0.5s ease;
+}
+
+section .board .task-column .column-nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-small);
+}
+
+section .board .task-column .column-nav .column-title{
+    font-size: var(--Column-headers);
+    font-weight: var(--medium-weight);
+}
+
+section .board .task-column .column-nav .column-count{
+    font-size: var(--Column-headers);
+    font-weight: var(--medium-weight);   
+}
+
+section .board .task-column .task{
+    background-color: var(--card-bg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    padding: var(--spacing-small);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--spacing-small);
+    cursor: grab;
+}
+
+section .board .task-column .task h2{
+    font-size: var(--task-titles);
+    font-weight: var(--medium-weight);
+    color: var(--primary-text);
+}
+
+section .board .task-column .task .task-desc{
+    font-size: var(--task-body-text);
+    font-weight: var(--regular-weight);
+    color: var(--secondary-text);
+}
+
+section .board .task-column .task .del-task{
+    align-self: flex-end;
+    background-color: var(--acent-link);
+    color: var(--primary-text);
+    cursor: pointer;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: var(--task-body-text);
+    font-weight: var(--medium-weight);
+}
+
+.active_task{
+    border: 3px dashed var(--column-border);
+    transform: scale(1.02);
+}
+
+/* Modal */
+.addTaskModal{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.open{
+    display: flex;
+}
+
+.modalOverlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modalContent{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: var(--spacing-small);
+    background-color: var(--bg-color);
+    width: 250px;
+    height: 200px;
+    border-radius: 10px;
+    padding: 10px 20px;
+    z-index: 1;
+}
+
+.modalContent .titleInput{
+    background-color: transparent;
+    border: 2px dashed var(--card-border);
+    padding: 8px 10px;
+    color: var(--primary-text);
+    border-radius: 5px;
+    width: 100%;
+}
+
+.modalContent .descInput{
+    background-color: transparent;
+    border: 2px dashed var(--card-border);
+    padding: 8px 10px;
+    color: var(--primary-text);
+    border-radius: 5px;
+    width: 100%;
+}
+
+.modalContent .addTaskBtn{
+    background-color: transparent;
+    border: 2px dashed var(--card-border);
+    padding: 8px 10px;
+    color: var(--primary-text);
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+}
+
+/* Task card entry animation */
+@keyframes taskFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task {
+    animation: taskFadeIn 0.25s ease forwards;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.task:active {
+    transform: scale(0.98);
+}
+
+.task.dragging {
+    opacity: 1;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    transform: rotate(1deg) scale(1.02);
+}
+
+.task-column {
+    transition: border-color 0.2s ease;
+}
+
+.task-column:hover {
+    border-color: rgba(255,255,255,0.15);
+}
+
+.del-task {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.del-task:hover {
+    opacity: 0.85;
+    transform: scale(0.97);
+}
+
+.add-task {
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
